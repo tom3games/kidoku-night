@@ -530,6 +530,7 @@
     const k = Math.min(w / c.width, h / c.height)
     c.style.width = Math.floor(c.width * k) + 'px'; c.style.height = Math.floor(c.height * k) + 'px'
   }
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!$('#vResult').hidden) fitRecord() }).observe($('#rWrap'))
   let lastTitle = ''
   function showResult() {
     show('vResult')
@@ -548,15 +549,7 @@
     if (window.TM) TM.share('x')
     window.open('https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(URL0), '_blank', 'noopener')
   })
-  $('#bSave').addEventListener('click', () => {
-    if (window.TM) TM.share('save')
-    $('#rec').toBlob(async b => {
-      const f = new File([b], 'kidoku-night.png', { type: 'image/png' })
-      try { if (navigator.canShare && navigator.canShare({ files: [f] }) && /iP(hone|ad)|Android/.test(navigator.userAgent)) { await navigator.share({ files: [f] }); return } } catch (e) { if (e && e.name === 'AbortError') return }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'kidoku-night.png'; document.body.appendChild(a); a.click(); a.remove()
-      toast('画像を保存しました')
-    }, 'image/png')
-  })
+  $('#bTitle').addEventListener('click', () => show('vTitle'))
   $('#loveLink').addEventListener('click', () => { if (window.TM && TM.event) TM.event('article_click', { from: 'result', title: lastTitle }) })
   $('#bAgain').addEventListener('click', () => { ensureAudio(); show('vPlay'); beginNight() })
 
