@@ -220,6 +220,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 #rBtns{position:relative;display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap;justify-content:center}
 #bAgain{min-width:136px;height:50px;padding:0 20px;border-radius:25px;background:var(--coral);color:#fff;font-family:var(--round);font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--coral-dk)}
 #rBtns .s{min-height:42px;padding:0 14px;font-size:14px;font-family:var(--round);font-weight:500;color:#e8e3d8;background:rgba(255,255,255,.08);border-radius:10px}
+#rBtns #bX{flex:none;width:50px;height:50px;min-height:50px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:12px}
+#bX svg{width:22px;height:22px;fill:#e8e3d8}
 #loveLink{position:relative;margin-top:6px;font-size:12.5px;color:#aeb4cc;text-decoration:underline;text-underline-offset:3px;min-height:34px;display:inline-flex;align-items:center;padding:0 8px}
 @media (max-height:720px){#vResult{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px) + 6px))}#rBtns{margin-top:4px}#loveLink{margin-top:0;min-height:30px}}
 #rMsg{position:absolute;left:50%;top:44%;transform:translateX(-50%);background:rgba(20,22,34,.92);color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;pointer-events:none;z-index:3}
@@ -230,7 +232,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   #banner{top:88px;min-height:56px;padding:7px 10px}
   .note{padding:14px 14px 10px}.note li{padding:6px 0}.note li svg{width:48px;height:48px}.note li{grid-template-columns:48px 1fr}
   .tBox{margin-bottom:2svh}#bStart{height:54px}
-  #bAgain{height:46px}#rBtns .s{min-height:40px}
+  #bAgain{height:46px}#rBtns #bX{width:46px;height:46px;min-height:46px}
 }
 </style>
 </head>
@@ -337,7 +339,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   <div class="room"></div>
   <button id="bTitle" class="homeBtn" aria-label="タイトルへ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
   <div id="rWrap"><canvas id="rec" width="900" height="1300"></canvas><div id="rMsg" hidden></div></div>
-  <div id="rBtns"><button id="bAgain">もう一晩</button><button class="s" id="bX">Xでポスト</button></div>
+  <div id="rBtns"><button id="bAgain">もう一晩</button><button class="s" id="bX" aria-label="Xでポスト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg></button></div>
   <a id="loveLink" href="love.html">本気でモヤモヤしてる人へ</a>
 </main>
 

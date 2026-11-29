@@ -215,11 +215,11 @@ await t('結果: 記録の画像が描けていて、Xと保存と記事への1�
   let opened = null
   await q.evaluate(() => { window.open = u => { window.__opened = u } })
   await q.click('#bX'); opened = await q.evaluate(() => window.__opened)
-  const [dl] = await Promise.all([q.waitForEvent('download', { timeout: 5000 }), q.click('#bSave')])
+  const noSave = !(await q.$('#bSave'))
   await q.evaluate(() => document.querySelector('#loveLink').addEventListener('click', e => e.preventDefault()))
   await q.click('#loveLink')
   const tm = await q.evaluate(() => window.__tmLog.map(e => e.name))
-  expect(r.varc > 300 && r.love === 'love.html' && r.below && r.sup && r.supText === '作者にホットミルクをおごる' && /x\.com\/intent\/post/.test(opened) && dl.suggestedFilename() === 'kidoku-night.png' && tm.includes('article_click') && tm.includes('share'), JSON.stringify({ r, opened, tm }))
+  expect(r.varc > 300 && r.love === 'love.html' && r.below && r.sup && r.supText === '作者にホットミルクをおごる' && /x\.com\/intent\/post/.test(opened) && noSave && tm.includes('article_click') && tm.includes('share'), JSON.stringify({ r, opened, tm }))
   await q.close(); return r
 })
 
