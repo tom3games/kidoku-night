@@ -42,7 +42,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 /* 部屋（夜の寝室・切り絵） */
 .room{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 62%,#2a3156 0,#161b33 60%,#0d1022 100%)}
 .room svg.win{position:absolute;left:50%;top:-2%;width:min(120vw,560px);transform:translateX(-50%);opacity:.95}
-.room .glow{position:absolute;left:50%;top:58%;width:150vw;height:90svh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,170,140,.22),rgba(255,170,140,0));pointer-events:none}
+.room .glow{position:absolute;left:50%;top:55%;width:150vw;height:90svh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,170,140,.22),rgba(255,170,140,0));pointer-events:none}
 .paper::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ロード: 伏せたスマホが震える */
@@ -58,7 +58,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 /* タイトル */
 #vTitle{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px max(22px,calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
-.tPhone{position:absolute;left:50%;top:31%;width:min(46vw,190px,23svh);transform:translate(-50%,-50%) rotate(-7deg);filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.tPhone{position:absolute;left:50%;top:27%;width:min(46vw,190px,23svh);transform:translate(-50%,-50%) rotate(-7deg);filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
 .tPhone svg{display:block;width:100%;height:auto}
 .tBox{position:relative;text-align:center;margin-bottom:3svh}
 .tBox h1{font-family:var(--hand);font-weight:400;font-size:clamp(44px,14vw,64px);line-height:1.05;color:var(--moon);letter-spacing:.04em;text-shadow:0 3px 0 #0b0e1d,0 0 24px rgba(246,231,193,.25)}
@@ -66,6 +66,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .tBox p{margin-top:12px;font-family:var(--round);font-weight:500;font-size:15px;color:#d7d2c8;line-height:1.6}
 #bStart{position:relative;min-width:230px;height:60px;padding:0 30px;border-radius:30px;background:var(--coral);color:#fff;font-family:var(--round);font-weight:800;font-size:20px;letter-spacing:.1em;box-shadow:0 5px 0 var(--coral-dk),0 10px 24px rgba(242,121,91,.35)}
 #bStart:active{transform:translateY(3px);box-shadow:0 2px 0 var(--coral-dk)}
+.stRow{position:relative;display:flex;align-items:center;gap:12px}
+.qBtn{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid rgba(215,210,200,.7);background:rgba(11,14,29,.5);color:#f6e7c1;font-family:var(--round);font-weight:800;font-size:26px}
 .tSmall{position:relative;display:flex;gap:8px;margin-top:14px}
 .tSmall button{min-height:44px;padding:0 16px;font-size:15px;font-family:var(--round);font-weight:500;color:#d7d2c8;border-bottom:1px solid rgba(215,210,200,.35)}
 .tFoot{position:relative;margin-top:10px;font-size:11px;color:#7d84a0}
@@ -234,6 +236,9 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
   .tBox{margin-bottom:2svh}#bStart{height:54px}
   #bAgain{height:46px}#rBtns #bX{width:46px;height:46px;min-height:46px}
 }
+@media (max-height:900px) and (min-height:721px){.tPhone{width:min(46vw,128px,15svh)}}
+/* 背の低い画面（X のアプリの中など）: スタート画面の広告の場所を空ける */
+@media (max-height:720px){.tPhone{top:13svh;width:min(26vw,80px,12svh)}.tBox{margin-bottom:10px}.tBox h1{font-size:clamp(34px,10.5vw,46px)}.tBox p{margin-top:6px;font-size:13px}#bStart{height:50px;min-width:200px;font-size:18px}.qBtn{width:48px;height:48px;font-size:22px}.tSmall{margin-top:4px}.tSmall button{min-height:36px}.tFoot a{min-height:28px}#tmStartAd{margin-bottom:8px!important}}
 </style>
 </head>
 <body>
@@ -278,8 +283,8 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
     <h1><small>午前2時</small>既読無視の夜</h1>
     <p>返事が来るまで、勝手に動く親指を止める。</p>
   </div>
-  <button id="bStart">夜をはじめる</button>
-  <div class="tSmall"><button id="bHow">遊び方</button><button id="bMuteT">音 あり</button></div>
+  <div class="stRow"><button id="bStart">夜をはじめる</button><button id="bHow" class="qBtn" aria-label="遊び方">?</button></div>
+  <div class="tSmall"><button id="bMuteT">音 あり</button></div>
   <div class="tFoot"><a href="privacy.html">プライバシー</a></div>
 </main>
 
@@ -369,7 +374,7 @@ window.__jsUp = true;
 <script src="tm.js?v=2" data-game="kidoku-night"></script>
 <script src="sfx.js?v=2"></script>
 <script src="data.js?v=1"></script>
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 <script src="support.js?v=5" data-ja="ホットミルク" data-en="a hot milk"></script>
 </body>
 </html>

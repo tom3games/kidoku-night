@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { MUTE_LAUNCH, muteContext } from './mute.mjs'
 const ROOT = import.meta.dirname
 mkdirSync(ROOT + '/shots', { recursive: true })
-const PORT = 5734
+const PORT = Number(process.env.VPORT || 5734)
 const server = spawn(process.execPath, ['server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT) } })
 await new Promise(r => setTimeout(r, 400))
 const URL0 = `http://localhost:${PORT}/`
