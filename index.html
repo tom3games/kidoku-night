@@ -239,6 +239,16 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 @media (max-height:900px) and (min-height:721px){.tPhone{width:min(46vw,128px,15svh)}}
 /* 背の低い画面（X のアプリの中など）: スタート画面の広告の場所を空ける */
 @media (max-height:720px){.tPhone{top:13svh;width:min(26vw,80px,12svh)}.tBox{margin-bottom:10px}.tBox h1{font-size:clamp(34px,10.5vw,46px)}.tBox p{margin-top:6px;font-size:13px}#bStart{height:50px;min-width:200px;font-size:18px}.qBtn{width:48px;height:48px;font-size:22px}.tSmall{margin-top:4px}.tSmall button{min-height:36px}.tFoot a{min-height:28px}#tmStartAd{margin-bottom:8px!important}}
+/* X のアプリの中など背の低い画面: スタート画面の広告の場所を空ける */
+@media (max-height:600px) and (orientation:portrait){
+#vTitle{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
+.tPhone{top:82px;width:46px}
+.tBox{margin-bottom:6px}.tBox h1{font-size:clamp(28px,8.6vw,36px)}.tBox h1 small{margin-bottom:2px}
+.tBox p{margin-top:3px;font-size:12px;line-height:1.4}
+#bStart{height:44px;min-width:190px;font-size:17px}.qBtn{width:44px;height:44px;font-size:20px}
+.tSmall{margin-top:2px}.tSmall button{min-height:32px;font-size:14px}
+.tFoot{margin-top:2px}.tFoot a{min-height:24px}
+}
 </style>
 </head>
 <body>
