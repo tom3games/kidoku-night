@@ -577,12 +577,12 @@
     }
     $('#himName').textContent = D.him
     $('#loveLink').style.display = ko() ? 'none' : ''
-    $('#bLang').textContent = LANG_LABEL[LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]]
+    if (window.__lm) window.__lm.refresh()
     setMuted(muted)
     if (ko() && document.fonts && document.fonts.load) ['800 20px "Gothic A1"', '20px "Gaegu"'].forEach(f => document.fonts.load(f, '가').catch(() => {}))
     if (S && !$('#vResult').hidden) { lastTitle = drawRecord(); fitRecord() }
   }
-  $('#bLang').addEventListener('click', () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; store.set('kn_lang', lang); applyLang() })
+  window.__lm = LangMenu($('#bLang'), { langs: LANGS, get: () => lang, set: l => { lang = l; store.set('kn_lang', lang); applyLang() } })
   applyLang()
 
   // ---------- ボタン ----------

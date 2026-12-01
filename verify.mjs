@@ -308,13 +308,16 @@ await t('韓国語の通し: タイトル・遊び方・やらかし5種・通�
   const bad = Object.entries(r).filter(([k, v]) => JPK.test(v) || !/[가-힣]/.test(v)).map(([k, v]) => k + ':' + v.slice(0, 80))
   expect(!bad.length && q.errs.length === 0, bad.join(' / ') + q.errs.join('|')); await q.close(); return Object.keys(r).length
 })
-await t('韓国語: ?lang=ko と韓国語の端末で韓国語、JA/한 ボタンで切り替わり、日本語に戻る', async () => {
+await t('韓国語: ?lang=ko と韓国語の端末で韓国語、地球ボタンの一覧から日本語/한국어を選べる・外を押すと閉じる', async () => {
   const q = await open(browser, { locale: 'ja-JP' }, '?lang=ko'); await q.waitForFunction(() => window.__knReady)
   const a = await q.evaluate(() => [document.documentElement.lang, document.querySelector('#bStart').textContent, document.querySelector('#bLang').textContent])
-  await q.click('#bLang'); const b = await q.evaluate(() => [document.documentElement.lang, document.querySelector('#bStart').textContent, document.querySelector('#bLang').textContent])
+  await q.click('#bLang'); const m1 = await q.evaluate(() => ({ open: !document.querySelector('#langMenu').hidden, items: [...document.querySelectorAll('#langMenu button')].map(b => b.textContent + ':' + b.getAttribute('aria-checked')) }))
+  await q.click('#langMenu [data-l=ja]'); const b = await q.evaluate(() => [document.documentElement.lang, document.querySelector('#bStart').textContent, document.querySelector('#bLang').textContent, document.querySelector('#langMenu').hidden])
+  await q.click('#bLang'); await q.mouse.click(10, 300); const c0 = await q.evaluate(() => document.querySelector('#langMenu').hidden)
+  await q.click('#bLang'); await q.click('#bStart', { force: true }); const through = await q.evaluate(() => !document.querySelector('#vTitle').hidden && document.querySelector('#langMenu').hidden)
   await q.close()
   const q2 = await open(browser, { locale: 'ko-KR' }); const c = await q2.evaluate(() => document.documentElement.lang); await q2.close()
-  expect(a[0] === 'ko' && /[가-힣]/.test(a[1]) && a[2] === 'JA' && b[0] === 'ja' && b[1] === '夜をはじめる' && b[2] === '한' && c === 'ko', JSON.stringify({ a, b, c })); return { a, b, c }
+  expect(a[0] === 'ko' && /[가-힣]/.test(a[1]) && a[2] === 'KO' && m1.open && m1.items.join() === '日本語:false,한국어:true' && b[0] === 'ja' && b[1] === '夜をはじめる' && b[2] === 'JA' && b[3] && c0 && through && c === 'ko', JSON.stringify({ a, m1, b, c0, through, c })); return { a, b, c }
 })
 await t('韓国語: データの文に訳の抜けなし', async () => {
   const q = await open(browser); const bad = await q.evaluate(() => { const D = window.KN_DATA, K = window.KN_KO.dict, out = []; const w = (o, k) => { if (typeof o === 'string') { if (k !== 'from' && /[ぁ-んァ-ヶ一-龠]/.test(o) && !(o in K)) out.push(o) } else if (o && typeof o === 'object') for (const kk in o) w(o[kk], kk) }; w(D); for (const e of window.KN_KO.stat) if (/[ぁ-んァ-ヶ一-龠]/.test(e[1])) out.push(e[1]); return out })
