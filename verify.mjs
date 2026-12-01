@@ -317,7 +317,7 @@ await t('韓国語: ?lang=ko と韓国語の端末で韓国語、地球ボタン
   await q.click('#bLang'); await q.click('#bStart', { force: true }); const through = await q.evaluate(() => !document.querySelector('#vTitle').hidden && document.querySelector('#langMenu').hidden)
   await q.close()
   const q2 = await open(browser, { locale: 'ko-KR' }); const c = await q2.evaluate(() => document.documentElement.lang); await q2.close()
-  expect(a[0] === 'ko' && /[가-힣]/.test(a[1]) && a[2] === 'KO' && m1.open && m1.items.join() === '日本語:false,한국어:true' && b[0] === 'ja' && b[1] === '夜をはじめる' && b[2] === 'JA' && b[3] && c0 && through && c === 'ko', JSON.stringify({ a, m1, b, c0, through, c })); return { a, b, c }
+  expect(a[0] === 'ko' && /[가-힣]/.test(a[1]) && a[2] === '한국' && m1.open && m1.items.join() === '日本語:false,한국어:true' && b[0] === 'ja' && b[1] === '夜をはじめる' && b[2] === 'JA' && b[3] && c0 && through && c === 'ko', JSON.stringify({ a, m1, b, c0, through, c })); return { a, b, c }
 })
 await t('韓国語: データの文に訳の抜けなし', async () => {
   const q = await open(browser); const bad = await q.evaluate(() => { const D = window.KN_DATA, K = window.KN_KO.dict, out = []; const w = (o, k) => { if (typeof o === 'string') { if (k !== 'from' && /[ぁ-んァ-ヶ一-龠]/.test(o) && !(o in K)) out.push(o) } else if (o && typeof o === 'object') for (const kk in o) w(o[kk], kk) }; w(D); for (const e of window.KN_KO.stat) if (/[ぁ-んァ-ヶ一-龠]/.test(e[1])) out.push(e[1]); return out })
