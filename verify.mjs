@@ -277,6 +277,49 @@ await t('記事: AFF_URL があれば PR・17歳以上・ポイント制つき�
   expect(r.vis && r.href === cfg && cfg.startsWith('https://ac.cross-system.com/') && /sponsored/.test(r.rel) && /noopener/.test(r.rel) && r.target === '_blank' && r.pr === 'PR' && r.near && /17歳以上/.test(r.txt) && /ポイント制/.test(r.txt) && tm.includes('app_click'), JSON.stringify({ ...r, tm }))
   await q.close(); return { href: r.href.slice(0, 40) }
 })
+
+// ---- 韓国語（2026-12-02）
+const JPK = /[ぁ-んァ-ヶ一-龠「」]/
+async function koWalk(q, shot) {
+  await q.evaluate(() => { kn.setLang('ko'); kn.dbg.skipTut(); kn.dbg.seed(5) })
+  const title = await q.evaluate(() => document.querySelector('#vTitle').innerText + document.querySelector('#bMuteT').textContent)
+  await q.screenshot({ path: `${ROOT}/shots/ko-${shot}-title.png` })
+  await q.click('#bHow'); const how = await q.evaluate(() => document.querySelector('#vHow').innerText); await q.screenshot({ path: `${ROOT}/shots/ko-${shot}-how.png` }); await q.click('#bHowBack')
+  await q.click('#bStart'); await q.evaluate(() => kn.dbg.pause())
+  const out = []
+  for (const type of ['like', 'long', 'call', 'story', 'ex']) {
+    await q.evaluate(t => { kn.S.act.L = kn.S.act.R = null; kn.dbg.disaster(t) }, type); await q.evaluate(() => kn.dbg.step(1)); await q.waitForTimeout(150)
+    out.push(await q.evaluate(() => document.querySelector('#oops').innerText + document.querySelector('#chat').innerText)); await q.screenshot({ path: `${ROOT}/shots/ko-${shot}-oops-${type}.png` })
+    await q.evaluate(() => { kn.dbg.pause(false); kn.dbg.step(200); kn.dbg.pause() })
+  }
+  await q.evaluate(() => { for (const k of ['friend', 'mom', 'trap']) { kn.dbg.banner(k) } })
+  const ban = await q.evaluate(() => document.querySelector('#banner').innerText + document.querySelector('#think').innerText)
+  await q.screenshot({ path: `${ROOT}/shots/ko-${shot}-play.png` })
+  await q.evaluate(() => { kn.S.reply = null; kn.dbg.set('t', 83.8); kn.S.resisted = 7; kn.S.act.L = kn.S.act.R = null; kn.S.log = [{ type: 'like', at: '3:10', label: '2015년 사진에 좋아요' }]; kn.dbg.pause(false) })
+  for (let i = 0; i < 60 && (await q.evaluate(() => kn.mode)) !== 'end'; i++) await q.evaluate(() => kn.dbg.step(120))
+  await q.waitForTimeout(400)
+  const res = await q.evaluate(() => document.querySelector('#vResult').innerText + (window.__knResult.title || '') + document.querySelector('#tmSupport').textContent)
+  await q.screenshot({ path: `${ROOT}/shots/ko-${shot}-result.png` })
+  return { title, how, out: out.join(' '), ban, res }
+}
+await t('韓国語の通し: タイトル・遊び方・やらかし5種・通知・結果にかな漢字「」が残らない', async () => {
+  const q = await open(browser, { viewport: { width: 360, height: 640 }, locale: 'ko-KR' })
+  const r = await koWalk(q, 's360')
+  const bad = Object.entries(r).filter(([k, v]) => JPK.test(v) || !/[가-힣]/.test(v)).map(([k, v]) => k + ':' + v.slice(0, 80))
+  expect(!bad.length && q.errs.length === 0, bad.join(' / ') + q.errs.join('|')); await q.close(); return Object.keys(r).length
+})
+await t('韓国語: ?lang=ko と韓国語の端末で韓国語、JA/한 ボタンで切り替わり、日本語に戻る', async () => {
+  const q = await open(browser, { locale: 'ja-JP' }, '?lang=ko'); await q.waitForFunction(() => window.__knReady)
+  const a = await q.evaluate(() => [document.documentElement.lang, document.querySelector('#bStart').textContent, document.querySelector('#bLang').textContent])
+  await q.click('#bLang'); const b = await q.evaluate(() => [document.documentElement.lang, document.querySelector('#bStart').textContent, document.querySelector('#bLang').textContent])
+  await q.close()
+  const q2 = await open(browser, { locale: 'ko-KR' }); const c = await q2.evaluate(() => document.documentElement.lang); await q2.close()
+  expect(a[0] === 'ko' && /[가-힣]/.test(a[1]) && a[2] === 'JA' && b[0] === 'ja' && b[1] === '夜をはじめる' && b[2] === '한' && c === 'ko', JSON.stringify({ a, b, c })); return { a, b, c }
+})
+await t('韓国語: データの文に訳の抜けなし', async () => {
+  const q = await open(browser); const bad = await q.evaluate(() => { const D = window.KN_DATA, K = window.KN_KO.dict, out = []; const w = (o, k) => { if (typeof o === 'string') { if (k !== 'from' && /[ぁ-んァ-ヶ一-龠]/.test(o) && !(o in K)) out.push(o) } else if (o && typeof o === 'object') for (const kk in o) w(o[kk], kk) }; w(D); for (const e of window.KN_KO.stat) if (/[ぁ-んァ-ヶ一-龠]/.test(e[1])) out.push(e[1]); return out })
+  await q.close(); expect(!bad.length, bad.join(' / ')); return bad.length
+})
 await browser.close()
 
 // ---- WebKit（iPhone 相当）で本物のタップ
@@ -312,6 +355,9 @@ await t('WebKit: 実際には無音（タップで音を鳴らしたあと）', 
 await awayTest(wp)
 await t('WebKit: エラーなし', async () => { expect(wp.errs.length === 0, wp.errs.join('|')) })
 await awayNavTest(wp)
+{ const q = await open(wb, { isMobile: true, hasTouch: true, deviceScaleFactor: 2, viewport: { width: 390, height: 844 } })
+  await t('WebKit 韓国語: 通し', async () => { const r = await koWalk(q, 'webkit'); const bad = Object.entries(r).filter(([k, v]) => JPK.test(v) || !/[가-힣]/.test(v)).map(([k, v]) => k + ':' + v.slice(0, 80)); expect(!bad.length && q.errs.length === 0, bad.join(' / ') + q.errs.join('|')) })
+  await q.close() }
 await wb.close()
 server.kill()
 console.log(results.join('\n'))
